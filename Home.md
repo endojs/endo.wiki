@@ -11,3 +11,6 @@ We'll use this page to keep reports and information about compatibility (or prob
 * `chai` (npm assertions library): imports after `lockdown()` fine. No stack traces unless `noTameError`.
   * Unrelated to SES: running under `-r esm` dumps a 300KB line of esm.js source to stderr before anything else
 * `node-lmdb`: cannot import after `lockdown()`, `bindings` modifies `Error.prepareStackTrace` and `Error.stackTraceLimit`
+* `brace-expansion` uses `Math.random` (at import time) to create unlikely-to-already-exist replacement names for various punctuation marks. `brace-expansion` is imported by `minimatch`, which is imported by `glob`, which is imported by `temp`.
+* `temp` uses `Math.random` (at runtime) to generate random filenames
+* `depd` changes `Error.prepareStackTrace` (at import time) to create deprecation warnings. `depd` is used by the popular `express` web server framework, and the `morgan` HTTP middleware package.
