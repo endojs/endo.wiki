@@ -14,3 +14,5 @@ We'll use this page to keep reports and information about compatibility (or prob
 * `brace-expansion` uses `Math.random` (at import time) to create unlikely-to-already-exist replacement names for various punctuation marks. `brace-expansion` is imported by `minimatch`, which is imported by `glob`, which is imported by `temp`.
 * `temp` uses `Math.random` (at runtime) to generate random filenames
 * `depd` changes `Error.prepareStackTrace` (at import time) to create deprecation warnings. `depd` is used by the popular `express` web server framework, and the `morgan` HTTP middleware package.
+* `jsesc` uses `Buffer` at import time, so it won't work in non-start-compartments unless you provide a (tamed!) endowment
+* `babel` uses `process.env` runtime, so it won't work in non-start-compartments unless you provide an endowment (an empty object is probably sufficient)
