@@ -16,3 +16,4 @@ We'll use this page to keep reports and information about compatibility (or prob
 * `depd` changes `Error.prepareStackTrace` (at import time) to create deprecation warnings. `depd` is used by the popular `express` web server framework, and the `morgan` HTTP middleware package. See [#251](https://github.com/Agoric/SES-shim/issues/251) for an unpleasant workaround.
 * `jsesc` (used by babel) uses `Buffer.isBuffer` at import time, so it won't work in non-start-compartments unless you provide a (tamed!) endowment
 * `babel` uses `process.env` runtime, so it won't work in non-start-compartments unless you provide an endowment (an empty object is probably sufficient)
+* `json-merge-patch` has a dependency tree which includes `define-properties`, which fails at import time as it tries to add `.getPolyfill` to something (probably `Object`)
