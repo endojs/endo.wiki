@@ -1,13 +1,17 @@
 
 Notes:
 
-* Shai-Hulud worm [reversinglabs.com](https://www.reversinglabs.com/blog/shai-hulud-worm-npm), [socket.dev](https://socket.dev/blog/ongoing-supply-chain-attack-targets-crowdstrike-npm-packages)
+* Shai-Hulud worm [reversinglabs.com](https://www.reversinglabs.com/blog/shai-hulud-worm-npm), [socket.dev](https://socket.dev/blog/ongoing-supply-chain-attack-targets-crowdstrike-npm-packages).
+
+* Mitigation of install script attacks in general [nodejs-securition.com](https://www.nodejs-security.com/blog/npm-ignore-scripts-best-practices-as-security-mitigation-for-malicious-packages), [blog.npmjs.org](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability).
 
 * `npm ci` and `yarn install --frozen-lockfile` are generally safe.
 
-* `npm install --ignore-scripts` and `yarn install --ignore-scripts` are generally safe. ([Ancient mitigation advice from npm](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability))
+* `npm install --ignore-scripts` and `yarn install --ignore-scripts` are generally safe.
 
 * `npm config set ignore-scripts true --global` will protect `npm install` in general, but impedes local script running, so read on to learn about LavaMoat `allow-scripts`.
+
+* For `yarn`, add `{"enableScripts": false}` to your project’s `.yarnrc.yml` to disable install scripts https://yarnpkg.com/configuration/yarnrc#enableScripts
 
 * `yarn` and `yarn install` are not safe if you have introduced any new dependencies to `package.json` anywhere in your project, and those new dependencies can force other dependencies to upgrade.
 
@@ -20,5 +24,3 @@ Notes:
 * Do not use `yarn` version 3. Check with `yarn --version`. Note that the `yarn` version may depend on `packageManager` in your `package.json`. Add `"packageManager": "yarn@4.9.1"`, for example. https://github.com/yarnpkg/berry/issues/6258
 
 * `ignore-scripts` in Yarn configuration (`.yarnrc`) https://classic.yarnpkg.com/lang/en/docs/cli/config/ DETAILS NEEDED
-
-* `enableScripts: false` in `.yarnrc.yml` CITATION NEEDED
