@@ -5,7 +5,7 @@ Notes:
 
 * `npm ci` and `yarn install --frozen-lockfile` are generally safe.
 
-* `npm install --ignore-scripts` is generally safe.
+* `npm install --ignore-scripts` is generally safe. ([Ancient mitigation advice from npm](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability))
 
 * `npm config ignore-scripts true` will protect `npm install` in general, but impedes local script running, so consider using other means.
 
