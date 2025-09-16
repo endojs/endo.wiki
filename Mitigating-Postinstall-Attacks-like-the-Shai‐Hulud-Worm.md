@@ -11,7 +11,7 @@ Notes:
 
 * If you publish npm packages, make sure you have MFA set up https://docs.npmjs.com/configuring-two-factor-authentication This does not prevent an attacker from running arbitrary code and moving laterally throughout your system and connected devices, but does prevent them from using your credentials to publish packages and spread a worm.
 
-* Do not use `yarn` version 3. Check with `yarn --version`. Note that the `yarn` version may depend on `packageManager` in your `package.json`. Add `"packageManager": "yarn@4.9.1"`, for example.
+* Do not use `yarn` version 3. Check with `yarn --version`. Note that the `yarn` version may depend on `packageManager` in your `package.json`. Add `"packageManager": "yarn@4.9.1"`, for example. https://github.com/yarnpkg/berry/issues/6258
 
 * `ignore-scripts` in Yarn configuration (`.yarnrc`) https://classic.yarnpkg.com/lang/en/docs/cli/config/ DETAILS NEEDED
 
