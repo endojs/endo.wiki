@@ -5,7 +5,7 @@ Notes:
 
 * `npm ci` and `yarn install --frozen-lockfile` are generally safe.
 
-* `npm install --ignore-scripts` is generally safe. ([Ancient mitigation advice from npm](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability))
+* `npm install --ignore-scripts` and `yarn install --ignore-scripts` are generally safe. ([Ancient mitigation advice from npm](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability))
 
 * `npm config set ignore-scripts true --global` will protect `npm install` in general, but impedes local script running, so read on to learn about LavaMoat `allow-scripts`.
 
