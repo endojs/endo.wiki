@@ -3,7 +3,7 @@ Notes:
 
 * Shai-Hulud worm [reversinglabs.com](https://www.reversinglabs.com/blog/shai-hulud-worm-npm), [socket.dev](https://socket.dev/blog/ongoing-supply-chain-attack-targets-crowdstrike-npm-packages).
 
-* Mitigation of install script attacks in general [nodejs-securition.com](https://www.nodejs-security.com/blog/npm-ignore-scripts-best-practices-as-security-mitigation-for-malicious-packages), [blog.npmjs.org](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability).
+* Mitigation of install script attacks in general [nodejs-security.com](https://www.nodejs-security.com/blog/npm-ignore-scripts-best-practices-as-security-mitigation-for-malicious-packages), [blog.npmjs.org](https://blog.npmjs.org/post/141702881055/package-install-scripts-vulnerability).
 
 * `npm ci` and `yarn install --frozen-lockfile` are generally safe.
 
