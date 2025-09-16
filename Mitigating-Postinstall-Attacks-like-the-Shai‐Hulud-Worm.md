@@ -1,13 +1,17 @@
 
 Notes:
 
-* [Shai Hulud Worm](https://www.reversinglabs.com/blog/shai-hulud-worm-npm)
+* Shai-Hulud worm [reversinglabs.com](https://www.reversinglabs.com/blog/shai-hulud-worm-npm), [socket.dev](https://socket.dev/blog/ongoing-supply-chain-attack-targets-crowdstrike-npm-packages)
 
 * `npm ci` and `yarn install --frozen-lockfile` are generally safe.
 
+* `npm install --ignore-scripts` is generally safe.
+
+* `npm config ignore-scripts true` will protect `npm install` in general, but impedes local script running, so consider using other means.
+
 * `yarn` and `yarn install` are not safe if you have introduced any new dependencies to `package.json` anywhere in your project, and those new dependencies can force other dependencies to upgrade.
 
-* The [LavaMoat allow-scripts]() tool significantly limits attackers’ ability to execute arbitrary code with all of your user rights when you use `npm install` or `yarn`.
+* The [LavaMoat allow-scripts]() tool significantly limits attackers’ ability to execute arbitrary code with all of your user rights when you use `npm install` or `yarn`. The workflow for setting up LavaMoat includes npm configuration above and a mechanism to allow specific scripts.
 
 * If you publish npm packages, make sure you have MFA set up https://docs.npmjs.com/configuring-two-factor-authentication This does not prevent an attacker from running arbitrary code and moving laterally throughout your system and connected devices, but does prevent them from using your credentials to publish packages and spread a worm.
 
