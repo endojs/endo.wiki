@@ -24,3 +24,13 @@ Notes:
 * Do not use `yarn` version 3. Check with `yarn --version`. Note that the `yarn` version may depend on `packageManager` in your `package.json`. Add `"packageManager": "yarn@4.9.1"`, for example. https://github.com/yarnpkg/berry/issues/6258
 
 * `ignore-scripts` in Yarn configuration (`.yarnrc`) https://classic.yarnpkg.com/lang/en/docs/cli/config/ DETAILS NEEDED
+
+---
+
+At this point we should question the *correctness* of a package that relies on `postinstall` to prepare binary dependencies. It is now possible, with conditional dependencies, to create packages with precompiled binaries for all supported architectures and platforms. If you have a dependency that you need and that does not do this, it would be fair to file an issue and cite this article:
+
+https://sentry.engineering/blog/publishing-binaries-on-npm
+
+And the ample evidence provided by `esbuild` in particular that this is possible:
+
+https://www.npmjs.com/search?q=esbuild-
